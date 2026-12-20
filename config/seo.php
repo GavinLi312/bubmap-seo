@@ -22,6 +22,7 @@ return [
      *   title       — resolve from the host's application name
      *   description — draw no description tag
      *   image       — draw no og:image tag
+     *   locale      — omit the WebSite node's inLanguage value
      *
      * The host's real values arrive with the config it publishes.
      */
@@ -29,6 +30,7 @@ return [
         'title' => null,
         'description' => null,
         'image' => null,
+        'locale' => null,
         'twitter_card' => 'summary_large_image',
     ],
 
@@ -74,9 +76,9 @@ return [
     /*
      * Where the admin endpoints are served and who may reach them.
      *
-     * The role gate is the host's to add: `config/audit.php` tightens the same
-     * default with `role:admin`, and the override endpoints need the same
-     * treatment once they land.
+     * The defaults only ask for a signed-in user; a host whose admin API is
+     * role-gated tightens this list with the same middleware the rest of its
+     * panel uses.
      */
     'middleware' => ['web', 'auth'],
     'path' => 'admin/api',
@@ -93,6 +95,17 @@ return [
         'subjects' => [],
         'per_page' => 5000,
         'ttl_hours' => 12,
+    ],
+
+    /*
+     * The host's own JSON-LD nodes, added after the built-in ones.
+     *
+     * Each entry is a class implementing Bubmap\Seo\Contracts\JsonLdNode.
+     * A package cannot know a host's record types, so the graph ships with the
+     * site, page and breadcrumb nodes and the host supplies the rest.
+     */
+    'schema' => [
+        'nodes' => [],
     ],
 
     /*

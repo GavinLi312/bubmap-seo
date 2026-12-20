@@ -7,10 +7,10 @@ use Bubmap\Seo\Data\SeoFactsData;
 /**
  * A page of the site itself, as a crawler reads it.
  *
- * A legal page is not a place: declaring a `CivicStructure` would claim an
- * address and opening hours the page does not have. What it is instead is one
- * page of a site, so the node names the page, links back to the site it belongs
- * to, and says when its words last changed.
+ * A page of a site is not a record of it: describing it as one would claim
+ * facts the page does not have. What it is instead is one page of a site, so
+ * the node names the page, links back to the site it belongs to, and says when
+ * its words last changed.
  */
 final class WebPageNode
 {
@@ -22,7 +22,7 @@ final class WebPageNode
     /**
      * Whether the record is a page of the site rather than a record on it.
      *
-     * The host model answers this in its own facts: a place names itself, a
+     * The host model answers this in its own facts: a record names itself, a
      * page names the slug it is served on. Reading it from the facts keeps the
      * graph deciding from what the record said rather than from its class.
      */

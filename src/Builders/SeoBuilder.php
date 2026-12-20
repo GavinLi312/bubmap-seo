@@ -105,10 +105,11 @@ class SeoBuilder
      * The starting point for a row nobody has confirmed yet.
      *
      * Only the fields the record itself answers are copied: a site default is
-     * the site speaking for every page, so pinning it would turn "BubMap"
-     * into a decision about this page and make the row look finished before
-     * anyone has read it. The fields are the two a person writes, because a
-     * social card inherits them and a canonical derives from the URL.
+     * the site speaking for every page, so pinning it would turn the site's own
+     * tagline into a decision about this page and make the row look finished
+     * before anyone has read it. The fields are the two a person writes,
+     * because a social card inherits them and a canonical derives from the
+     * URL.
      *
      * @return array<string, string|null>
      */
@@ -238,7 +239,7 @@ class SeoBuilder
             twitterCard: $this->nonBlank(config('seo.defaults.twitter_card')) ?? 'summary_large_image',
             breadcrumbs: $facts === null ? [] : $facts->breadcrumbs,
             // The graph is assembled from the same facts the rest of the head
-            // reads, so a page cannot claim a place the head does not name.
+            // reads, so a page cannot claim a record the head does not name.
             jsonLd: $facts === null ? null : JsonLdGraph::for($facts, $url),
             page: $page,
         );

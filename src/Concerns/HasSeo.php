@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
  * derive from `seoMeta`, so no column names are spelled out.
  *
  * A host that prevents lazy loading must eager load the relation wherever a
- * page reads it -- `$place->load(['seoMeta'])` -- or the read throws.
+ * page reads it -- `$record->load(['seoMeta'])` -- or the read throws.
  */
 trait HasSeo
 {

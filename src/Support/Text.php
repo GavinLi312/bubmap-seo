@@ -69,12 +69,12 @@ final class Text
     }
 
     /**
-     * A title that stays distinct among places sharing a name.
+     * A title that stays distinct among records sharing a name.
      *
-     * "Baby Change Room" is a name ninety-nine rooms answer to, so the city
-     * alone does not tell them apart. When a street is known it sits between
-     * the name and the city; when it is not, the pair still reads as one place
-     * rather than as a template with a hole in it.
+     * A name many records answer to needs more than the city to tell them
+     * apart. When a street is known it sits between the name and the city; when
+     * it is not, the pair still reads as one record rather than as a template
+     * with a hole in it.
      */
     public static function uniqueTitle(string $base, ?string $city, ?string $street): string
     {

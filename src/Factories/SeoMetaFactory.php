@@ -15,7 +15,7 @@ class SeoMetaFactory extends Factory
     /**
      * The subject is left out on purpose: the package cannot know which models
      * a host curates, so every caller names its own with
-     * `->for($place, 'seoable')`.
+     * `->for($record, 'seoable')`.
      *
      * Only the copy an editor typically writes is filled; the canonical URL
      * and robots stay empty, which is how a row says "derive these".

@@ -13,10 +13,10 @@ return new class extends Migration
      * model already knows, so every copy column is optional: a blank cell is
      * how the panel says "derive this one".
      *
-     * The subject type keeps no SQL default. This project has already lost
-     * polymorphic rows to MySQL reading the backslashes in a class name as
-     * escapes -- the stored value then resolves to no class at all -- so the
-     * relation writes the owner and the column refuses a row that names none.
+     * The subject type keeps no SQL default. MySQL reads the backslashes in a
+     * class name as escapes when a default is written into the schema, so the
+     * stored value resolves to no class at all; the relation writes the owner
+     * and the column refuses a row that names none.
      */
     public function up(): void
     {
