@@ -1,0 +1,30 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "bubmap/seo",
+    "description": "Polymorphic SEO metadata, derived page heads and sitemaps for Inertia applications.",
+    "type": "library",
+    "license": "MIT",
+    "version": "0.1.0",
+    "require": {
+        "php": "^8.4",
+        "laravel/framework": "^13.0",
+        "spatie/laravel-data": "^4.20",
+        "spatie/laravel-medialibrary": "^11.23"
+    },
+    "autoload": {
+        "psr-4": {
+            "Bubmap\\Seo\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Bubmap\\Seo\\SeoServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}
